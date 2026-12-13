@@ -381,7 +381,7 @@ private fun shareResponse(api: Api?, address: String, method: String, headers: M
                 return@use if (next != null) WebResourceResponse("text/html", "utf-8", 200, "OK", mapOf("Cache-Control" to "no-store"), next.byteInputStream()) // i18n-ignore
                 else page(502, "redirect out of the shared page", "")
             }
-            val type = resp.header("Content-Type") ?: "application/octet-stream"
+            val type = resp.header("Content-Type") ?: "application/octet-stream" // i18n-ignore: a MIME type
             val charset = Regex("charset=\"?([^;\"]+)", RegexOption.IGNORE_CASE).find(type)?.groupValues?.get(1)?.trim()
             val skip = setOf("content-encoding", "content-length", "transfer-encoding", "connection", "set-cookie")
             val out = resp.headers.names().filter { it.lowercase() !in skip }.associateWith { resp.headers.values(it).joinToString(", ") }
